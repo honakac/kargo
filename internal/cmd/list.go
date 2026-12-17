@@ -13,10 +13,13 @@ var listCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		db := cmd.Context().Value(dbCtxKey{}).(*database.DB)
 
-		for _, project := range db.Projects {
-			_, editor := db.FindEditor(project.EditorID)
+		for k, project := range db.Projects {
+			_, editor, err := db.FindEditor(project.EditorID)
+			if err != nil {
+				return err
+			}
 
-			fmt.Printf("ID:           \t%s\n", project.ID)
+			fmt.Printf("ID:           \t%s\n", k)
 			fmt.Printf("| Name:       \t'%s'\n", project.Name)
 			fmt.Printf("| Alias:      \t'%s'\n", project.Alias)
 			fmt.Printf("| Path:       \t'%s'\n", project.Path)

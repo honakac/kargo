@@ -1,14 +1,12 @@
 package database
 
 type Editor struct {
-	ID    string   `json:"id"`
 	Alias string   `json:"Alias"`
 	Name  string   `json:"name"`
 	Exec  string   `json:"exec"`
 	Args  []string `json:"args"`
 }
 type Project struct {
-	ID       string `json:"id"`
 	Alias    string `json:"Alias"`
 	EditorID string `json:"editor_id"`
 	Name     string `json:"name"`
@@ -16,8 +14,8 @@ type Project struct {
 }
 
 type DBFile struct {
-	Editors  []Editor  `json:"editors"`
-	Projects []Project `json:"projects"`
+	Editors  map[string]Editor  `json:"editors"`
+	Projects map[string]Project `json:"projects"`
 }
 
 type DB struct {
@@ -28,8 +26,8 @@ type DB struct {
 func NewDB(path string) *DB {
 	return &DB{
 		path:     path,
-		Editors:  make([]Editor, 0),
-		Projects: make([]Project, 0),
+		Editors:  make(map[string]Editor, 0),
+		Projects: make(map[string]Project, 0),
 	}
 }
 

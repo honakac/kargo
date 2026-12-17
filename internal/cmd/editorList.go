@@ -14,8 +14,8 @@ var editorListCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		db := cmd.Context().Value(dbCtxKey{}).(*database.DB)
 
-		for _, editor := range db.Editors {
-			fmt.Printf("ID:     \t%s\n", editor.ID)
+		for k, editor := range db.Editors {
+			fmt.Printf("ID:     \t%s\n", k)
 			fmt.Printf("| Name: \t'%s'\n", editor.Name)
 			fmt.Printf("| Alias:\t'%s'\n", editor.Alias)
 			fmt.Printf("| Exec: \t'%s'\n", editor.Exec)

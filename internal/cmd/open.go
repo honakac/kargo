@@ -1,9 +1,7 @@
 package cmd
 
 import (
-	"fmt"
 	"log"
-	"os"
 	"os/exec"
 	"slices"
 	"strings"
@@ -19,16 +17,14 @@ var openCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		db := cmd.Context().Value(dbCtxKey{}).(*database.DB)
 
-		i, p := db.FindProject(args[0])
-		if i == -1 {
-			fmt.Fprintf(os.Stderr, "Project not found by keyword '%s'\n", args[0])
-			os.Exit(1)
+		_, p, err := db.FindProject(args[0])
+		if err != nil {
+			return err
 		}
 
-		i, e := db.FindEditor(p.EditorID)
-		if i == -1 {
-			fmt.Fprintf(os.Stderr, "Editor not found by keyword '%s'\n", args[0])
-			os.Exit(1)
+		_, e, err := db.FindEditor(p.EditorID)
+		if err != nil {
+			return err
 		}
 
 		execArgs := slices.Clone(e.Args)

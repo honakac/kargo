@@ -27,13 +27,12 @@ var editorAddCmd = &cobra.Command{
 			return err
 		}
 
-		db.Editors = append(db.Editors, database.Editor{
-			ID:    cuid2.Generate(),
+		db.Editors[cuid2.Generate()] = database.Editor{
 			Name:  name,
 			Exec:  exec,
 			Args:  args,
 			Alias: alias,
-		})
+		}
 
 		return nil
 	},

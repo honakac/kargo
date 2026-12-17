@@ -1,10 +1,6 @@
 package cmd
 
 import (
-	"fmt"
-	"os"
-	"slices"
-
 	"github.com/honakac/kargo/internal/database"
 	"github.com/spf13/cobra"
 )
@@ -16,13 +12,12 @@ var editorRmCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		db := cmd.Context().Value(dbCtxKey{}).(*database.DB)
 
-		i, _ := db.FindEditor(args[0])
-		if i == -1 {
-			fmt.Fprintf(os.Stderr, "Editor not found by keyword '%s'\n", args[0])
-			os.Exit(1)
+		k, _, err := db.FindEditor(args[0])
+		if err == nil {
+			return err
 		}
 
-		db.Editors = slices.Delete(db.Editors, i, i+1)
+		delete(db.Editors, k)
 
 		return nil
 	},

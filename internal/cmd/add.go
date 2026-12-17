@@ -1,7 +1,6 @@
 package cmd
 
 import (
-	"fmt"
 	"os"
 
 	"github.com/honakac/kargo/internal/database"
@@ -25,19 +24,17 @@ var addCmd = &cobra.Command{
 			return err
 		}
 
-		i, editor := db.FindEditor(editorKeyword)
-		if i == -1 {
-			fmt.Fprintf(os.Stderr, "Editor not found by keyword '%s'\n", editorKeyword)
-			os.Exit(1)
+		k, _, err := db.FindEditor(editorKeyword)
+		if err != nil {
+			return err
 		}
 
-		db.Projects = append(db.Projects, database.Project{
-			ID:       cuid2.Generate(),
-			EditorID: editor.ID,
+		db.Projects[cuid2.Generate()] = database.Project{
+			EditorID: k,
 			Name:     name,
 			Path:     path,
 			Alias:    alias,
-		})
+		}
 
 		return nil
 	},
