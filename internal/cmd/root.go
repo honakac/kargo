@@ -41,7 +41,7 @@ var rootCmd = &cobra.Command{
 }
 
 func init() {
-	homeDir, err := os.UserHomeDir()
+	homeDir, err := os.UserConfigDir()
 	if err != nil {
 		panic(err)
 	}
