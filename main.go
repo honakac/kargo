@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/honakac/kargo/cmd"
+	"github.com/honakac/kargo/internal/cmd"
 )
 
 func main() {
