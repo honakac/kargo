@@ -1,8 +1,6 @@
 package cmd
 
 import (
-	"fmt"
-
 	"github.com/honakac/kargo/internal/database"
 	"github.com/spf13/cobra"
 )
@@ -20,11 +18,7 @@ var listCmd = &cobra.Command{
 				return err
 			}
 
-			fmt.Printf("ID:           \t%s\n", k)
-			fmt.Printf("| Name:       \t'%s'\n", project.Name)
-			fmt.Printf("| Alias:      \t'%s'\n", project.Alias)
-			fmt.Printf("| Path:       \t'%s'\n", project.Path)
-			fmt.Printf("| Editor:  \t'%s' (%s)\n", editor.Name, project.EditorID)
+			PrintProject(k, editor, project)
 		}
 
 		return nil
