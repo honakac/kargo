@@ -6,8 +6,9 @@ import (
 )
 
 var editorListCmd = &cobra.Command{
-	Use:   "list",
-	Short: "Print list of editors",
+	Use:     "list",
+	Short:   "Print list of editors",
+	Aliases: []string{"ls"},
 	RunE: func(cmd *cobra.Command, args []string) error {
 		db := cmd.Context().Value(dbCtxKey{}).(*database.DB)
 
