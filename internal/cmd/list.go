@@ -8,8 +8,9 @@ import (
 )
 
 var listCmd = &cobra.Command{
-	Use:   "list",
-	Short: "Print list of projects",
+	Use:     "list",
+	Short:   "Print list of projects",
+	Aliases: []string{"ls"},
 	RunE: func(cmd *cobra.Command, args []string) error {
 		db := cmd.Context().Value(dbCtxKey{}).(*database.DB)
 
