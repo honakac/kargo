@@ -54,6 +54,7 @@ func init() {
 		listCmd,
 		openCmd,
 		rmCmd,
+		infoCmd,
 	)
 }
 
