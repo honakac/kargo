@@ -20,6 +20,7 @@ var editorInfoCmd = &cobra.Command{
 	Use:   "info <keyword>",
 	Short: "Show information about editor",
 	Args:  cobra.ExactArgs(1),
+	Aliases: []string{"get"},
 	RunE: func(cmd *cobra.Command, args []string) error {
 		db := cmd.Context().Value(dbCtxKey{}).(*database.DB)
 
