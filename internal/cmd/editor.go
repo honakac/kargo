@@ -14,5 +14,6 @@ func init() {
 		editorListCmd,
 		editorAddCmd,
 		editorRmCmd,
+		editorInfoCmd,
 	)
 }
