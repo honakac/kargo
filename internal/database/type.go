@@ -1,13 +1,13 @@
 package database
 
 type Editor struct {
-	Alias string   `json:"Alias"`
+	Alias string   `json:"alias"`
 	Name  string   `json:"name"`
 	Exec  string   `json:"exec"`
 	Args  []string `json:"args"`
 }
 type Project struct {
-	Alias    string `json:"Alias"`
+	Alias    string `json:"alias"`
 	EditorID string `json:"editor_id"`
 	Name     string `json:"name"`
 	Path     string `json:"path"`
