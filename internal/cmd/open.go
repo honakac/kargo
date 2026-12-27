@@ -22,7 +22,12 @@ var openCmd = &cobra.Command{
 			return err
 		}
 
-		_, e, err := db.FindEditor(p.EditorID)
+		editorKeyword := p.EditorID
+		if s, _ := cmd.Flags().GetString("editor"); s != "" {
+			editorKeyword = s
+		}
+
+		_, e, err := db.FindEditor(editorKeyword)
 		if err != nil {
 			return err
 		}
@@ -39,4 +44,8 @@ var openCmd = &cobra.Command{
 
 		return nil
 	},
+}
+
+func init() {
+	openCmd.Flags().StringP("editor", "e", "", "Open project with another editor")
 }
