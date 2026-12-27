@@ -1,17 +1,22 @@
 # kargo
 
-Fast Go CLI project manager with JSON config for launching workspaces in your favorite editors.
+**A minimalist, fast CLI project manager written in Go.**  
+Keep your projects and editors in one place, and launch any workspace in your favorite editor with a single command.
 
-## Features
+```
+$ kargo open my-project
+```
 
-- Organize projects and map each one to a configured editor.
-- Launch projects quickly from the terminal with `kargo open`.
-- Customize how editors are invoked using `-a, --arg` with `{PROJECT_PATH}` placeholder support.
-- Simple, human-readable JSON storage.
+## Why kargo?
+
+- **Lightweight** — a single Go binary with no runtime dependencies.
+- **Editor-agnostic** — point kargo at any editor executable, with the arguments you like.
+- **Human-readable storage** — everything lives in a simple JSON file you can read and edit by hand.
+- **Zero setup friction** — add an editor, add a project, open it. That's it.
 
 ## Installation
 
-Make sure you have [Go](https://go.dev/) installed, then build or install from source:
+Make sure [Go](https://go.dev/) is installed, then install straight from source:
 
 ```sh
 git clone https://github.com/honakac/kargo.git
@@ -19,61 +24,53 @@ cd kargo
 go install .
 ```
 
-## Usage
+Make sure `$GOPATH/bin` (or `$HOME/go/bin`) is on your `PATH`.
 
-### Managing Editors
+## Basic usage
 
-Before adding projects, register the editors you want to use.
+Getting started takes three steps.
 
-- **List editors**
+### 1. Register an editor
 
-  ```sh
-  kargo editor list
-  ```
+Tell kargo which editor to use. The `{PROJECT_PATH}` placeholder is replaced with the path of the project you open.
 
-- **Add an editor**
+```sh
+kargo editor add code "VS Code" /usr/bin/code
+```
 
-  ```sh
-  kargo editor add
-  ```
+### 2. Add a project
 
-  You can pass custom arguments to the editor executable using the repeatable `-a` / `--arg` flag (defaults to `[{PROJECT_PATH}]`):
+Register a project and link it to an editor.
 
-  ```sh
-  -a, --arg stringArray   Argument for editor executable (default [{PROJECT_PATH}])
-  ```
+```sh
+kargo add code my-project my-project ~/src/my-project
+```
 
-  The `{PROJECT_PATH}` placeholder is replaced with the selected project's path when launched.
+### 3. Open it
 
-- **Remove an editor**
-  ```sh
-  kargo editor rm
-  ```
+Launch the project in its editor:
 
-### Managing Projects
+```sh
+kargo open my-project
+```
 
-- **Add a project**
+Projects and editors can be referenced by **ID, alias, or name**, so you never have to type long paths or IDs.
 
-  ```sh
-  kargo add
-  ```
+And when you want to jump back into whatever you worked on last:
 
-- **List projects**
+```sh
+kargo reopen
+```
 
-  ```sh
-  kargo list
-  ```
+## How it works
 
-- **Open a project**
+kargo stores everything in a single JSON file inside your user config directory:
 
-  ```sh
-  kargo open
-  ```
+```
+~/.config/kargo.json
+```
 
-- **Remove a project**
-  ```sh
-  kargo rm
-  ```
+It holds your registered editors, your projects, and the most recently opened project — so it's easy to back up, version, or edit by hand.
 
 ## License
 
