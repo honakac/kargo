@@ -1,7 +1,6 @@
 package cmd
 
 import (
-	"log"
 	"os/exec"
 	"slices"
 	"strings"
@@ -10,6 +9,20 @@ import (
 	"github.com/spf13/cobra"
 )
 
+func openProject(e database.Editor, p database.Project) error {
+	execArgs := slices.Clone(e.Args)
+	for i, arg := range execArgs {
+		execArgs[i] = strings.ReplaceAll(arg, "{PROJECT_PATH}", p.Path)
+	}
+
+	exe := exec.Command(e.Exec, execArgs...)
+	if err := exe.Start(); err != nil {
+		return err
+	}
+
+	return nil
+}
+
 var openCmd = &cobra.Command{
 	Use:   "open <keyword>",
 	Short: "Open project",
@@ -17,7 +30,7 @@ var openCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		db := cmd.Context().Value(dbCtxKey{}).(*database.DB)
 
-		_, p, err := db.FindProject(args[0])
+		pk, p, err := db.FindProject(args[0])
 		if err != nil {
 			return err
 		}
@@ -32,15 +45,11 @@ var openCmd = &cobra.Command{
 			return err
 		}
 
-		execArgs := slices.Clone(e.Args)
-		for i, arg := range execArgs {
-			execArgs[i] = strings.ReplaceAll(arg, "{PROJECT_PATH}", p.Path)
+		if err := openProject(e, p); err != nil {
+			return err
 		}
 
-		exe := exec.Command(e.Exec, execArgs...)
-		if err := exe.Start(); err != nil {
-			log.Fatal(err)
-		}
+		db.LatestProject = pk
 
 		return nil
 	},

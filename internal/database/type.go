@@ -14,8 +14,9 @@ type Project struct {
 }
 
 type DBFile struct {
-	Editors  map[string]Editor  `json:"editors"`
-	Projects map[string]Project `json:"projects"`
+	LatestProject string             `json:"latest_project"`
+	Editors       map[string]Editor  `json:"editors"`
+	Projects      map[string]Project `json:"projects"`
 }
 
 type DB struct {
