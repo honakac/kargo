@@ -57,6 +57,7 @@ func init() {
 		rmCmd,
 		infoCmd,
 		editCmd,
+		pruneCmd,
 	)
 }
 
