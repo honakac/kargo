@@ -16,8 +16,8 @@ var addCmd = &cobra.Command{
 		db := cmd.Context().Value(dbCtxKey{}).(*database.DB)
 
 		editorKeyword := args[0]
-		name := args[1]
-		alias := args[2]
+		alias := args[1]
+		name := args[2]
 		path := args[3]
 
 		if _, err := os.Stat(path); os.IsNotExist(err) {
