@@ -31,8 +31,8 @@ var editorEditCmd = &cobra.Command{
 		if s, _ := cmd.Flags().GetString("exec"); s != "" {
 			e.Exec = s
 		}
-		if args, _ := cmd.Flags().GetStringArray("arg"); len(args) > 0 {
-			e.Args = args
+		if cargs, _ := cmd.Flags().GetStringArray("arg"); len(cargs) > 0 {
+			e.Args = cargs
 		}
 
 		if reflect.DeepEqual(db.Editors[k], e) {
