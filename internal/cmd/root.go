@@ -60,6 +60,7 @@ func init() {
 		pruneCmd,
 		pathCmd,
 		findCmd,
+		exportCmd,
 	)
 }
 
