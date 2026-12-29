@@ -48,7 +48,7 @@ var editorEditCmd = &cobra.Command{
 func init() {
 	editorEditCmd.Flags().StringP("name", "n", "", "Name of editor")
 	editorEditCmd.Flags().StringP("exec", "p", "", "Path to the executable")
-	editorEditCmd.Flags().StringP("alias", "a", "", "Alias of editor")
+	editorEditCmd.Flags().StringP("alias", "A", "", "Alias of editor")
 
-	editorEditCmd.Flags().StringArrayP("arg", "A", []string{}, "Argument for editor executable")
+	editorEditCmd.Flags().StringArrayP("arg", "a", []string{}, "Argument for editor executable")
 }
