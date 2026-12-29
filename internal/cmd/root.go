@@ -59,6 +59,7 @@ func init() {
 		editCmd,
 		pruneCmd,
 		pathCmd,
+		findCmd,
 	)
 }
 
