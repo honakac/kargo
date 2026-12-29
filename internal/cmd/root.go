@@ -61,6 +61,7 @@ func init() {
 		pathCmd,
 		findCmd,
 		exportCmd,
+		importCmd,
 	)
 }
 
